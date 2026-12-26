@@ -1219,3 +1219,172 @@ h1 em, h2 em, h3 em {
     transition: none;
   }
 }
+
+
+/* Editorial layouts for the remaining routes. */
+.catalogue-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 54px 30px;
+}
+
+.catalogue-grid .treatment-card-image {
+  aspect-ratio: 1.18 / 1;
+}
+
+.treatment-card-copy h3,
+.specialist-copy h3,
+.article-card h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+}
+
+.treatment-card-copy h3 {
+  font-size: 25px;
+}
+
+.treatment-card-copy > p:last-child,
+.article-card > p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.specialist-grid,
+.journal-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 52px 30px;
+}
+
+.specialist-image {
+  aspect-ratio: 1.08 / 1;
+}
+
+.specialist-copy h3 {
+  font-size: 24px;
+}
+
+.article-image {
+  aspect-ratio: 1.28 / 1;
+}
+
+.article-card h3 {
+  font-size: clamp(24px, 2.8vw, 34px);
+  line-height: 1.12;
+}
+
+.article-meta {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.about-story > .section-heading,
+.about-story > div:first-child {
+  max-width: 700px;
+}
+
+.about-values {
+  margin-top: 58px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 30px;
+  border-top: 1px solid var(--border);
+}
+
+.about-values article {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.about-values article > span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.about-values h3 {
+  margin: 18px 0 8px;
+  font-family: var(--display);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+
+.about-values p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.results-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.result-image {
+  aspect-ratio: 1.15 / 1;
+  margin: 0;
+}
+
+.result-image-2,
+.result-image-4 {
+  margin-top: 55px;
+}
+
+.result-image > span {
+  padding: 12px 15px;
+  font-size: 10px;
+}
+
+.contact-hero {
+  min-height: 0;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.75fr);
+  gap: 8%;
+}
+
+.contact-details {
+  background: var(--surface);
+  border: 0;
+}
+
+.contact-form-section {
+  background: var(--surface);
+}
+
+.contact-form-section h2,
+.booking-page-hero h1 {
+  font-family: var(--display);
+  font-weight: 500;
+  letter-spacing: -0.075em;
+}
+
+@media (max-width: 760px) {
+  .catalogue-grid,
+  .specialist-grid,
+  .journal-grid,
+  .results-grid,
+  .about-values {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .catalogue-grid .treatment-card-image,
+  .specialist-image,
+  .article-image,
+  .result-image {
+    aspect-ratio: 1.08 / 1;
+  }
+
+  .result-image-2,
+  .result-image-4 {
+    margin-top: 0;
+  }
+
+  .about-values {
+    margin-top: 35px;
+  }
+
+  .contact-hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
