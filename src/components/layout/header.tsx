@@ -16,16 +16,10 @@ export function Header() {
 
   return (
     <>
-      <div className="announcement-bar">
-        <span>Thoughtful care. A little more you.</span>
-        <Link href="/booking/">
-          Discover your first consultation <ArrowUpRight size={12} />
-        </Link>
-      </div>
-
       <header className="site-header">
-        <Link href="/" className="wordmark" aria-label="Auréle home">
-          auréle<span>®</span>
+        <Link href="/" className="wordmark" aria-label={`${siteConfig.name} home`}>
+          {siteConfig.name}
+          <span aria-hidden="true">®</span>
         </Link>
 
         <nav className="desktop-nav" aria-label="Main navigation">
@@ -47,19 +41,19 @@ export function Header() {
             onClick={() => setMenuOpen((open) => !open)}
             aria-label={menuOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
           >
-            {menuOpen ? <X size={23} /> : <Menu size={23} />}
+            {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </header>
 
       {menuOpen && (
-        <nav className="mobile-nav" aria-label="Mobile navigation">
-          {navigation.map((item, index) => (
+        <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">
+          {navigation.map((item) => (
             <Link key={item.href} href={item.href} onClick={closeMenu}>
-              <span>0{index + 1}</span>
               {item.label}
-              <ArrowUpRight size={19} />
+              <ArrowUpRight size={18} />
             </Link>
           ))}
           <Link href="/booking/" className="mobile-nav-cta" onClick={closeMenu}>

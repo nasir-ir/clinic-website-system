@@ -2,15 +2,16 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { SiteShell } from "@/components/layout/site-shell";
+import { siteConfig } from "@/config/site";
 import "@/styles/globals.css";
+import "@/styles/redesign.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Auréle — Skin, Aesthetics, Wellness",
-    template: "%s — Auréle",
+    default: `${siteConfig.name} — ${siteConfig.descriptor}`,
+    template: `%s — ${siteConfig.name}`,
   },
-  description:
-    "Thoughtful skin and aesthetic care, guided by expertise and designed around you.",
+  description: siteConfig.description,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

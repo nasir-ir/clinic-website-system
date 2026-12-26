@@ -1,56 +1,83 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Plus } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { articles, specialists, testimonials, treatments } from "@/config/content";
-import { ArticleCard } from "@/components/ui/article-card";
 import { Button } from "@/components/ui/button";
-import { Reveal } from "@/components/ui/reveal";
-import { SectionHeading } from "@/components/ui/section-heading";
-import { SpecialistCard } from "@/components/ui/specialist-card";
-import { TreatmentCard } from "@/components/ui/treatment-card";
 
 export function IntroSection() {
   return (
     <section className="intro-section section-pad">
-      <Reveal>
-        <p className="eyebrow">A little more personal</p>
-        <h2 className="intro-statement">
-          Your skin is yours.<br />Your care should be <em>too.</em>
-        </h2>
-      </Reveal>
-      <Reveal delay={0.12} className="intro-aside">
-        <span className="small-mark">A / 01</span>
+      <h2>
+        Good skin care starts with understanding what matters to you.
+      </h2>
+      <div className="intro-aside">
         <p>
-          We believe great aesthetic care begins with listening. No one-size-fits-all
-          plans, no pressure. Just expertise, honest guidance and treatments chosen
-          around you.
+          Your skin, your goals and your everyday life are all part of the
+          conversation. We take time to understand them before recommending a
+          treatment or routine.
         </p>
-        <Link href="/about/" className="underlined-link">
-          The Auréle approach <ArrowUpRight size={15} />
+        <Link href="/about/" className="text-link">
+          Get to know our approach <ArrowUpRight size={16} />
         </Link>
-      </Reveal>
+      </div>
     </section>
   );
 }
 
 export function TreatmentSection() {
+  const [featuredTreatment, ...otherTreatments] = treatments;
+
   return (
     <section className="treatment-section section-pad">
-      <div className="section-topline">
-        <SectionHeading
-          eyebrow="Considered care, curated for you"
-          title="Find what feels right."
-          description="A considered collection of treatments, selected for your skin and your goals."
-        />
+      <div className="section-heading-row">
+        <div>
+          <h2>Treatments that start with you.</h2>
+          <p>
+            Explore considered options for skin health and aesthetic care.
+            Your specialist can help you understand what may be right for you.
+          </p>
+        </div>
         <Button href="/treatments/" variant="outline" showArrow>
-          Explore all treatments
+          View all treatments
         </Button>
       </div>
-      <div className="treatment-grid">
-        {treatments.slice(0, 3).map((treatment, index) => (
-          <Reveal key={treatment.slug} delay={index * 0.08}>
-            <TreatmentCard treatment={treatment} />
-          </Reveal>
+
+      <div className="treatment-feature">
+        <Link
+          href={`/treatments/${featuredTreatment.slug}/`}
+          className="treatment-feature-image"
+        >
+          <Image
+            src={featuredTreatment.image}
+            alt=""
+            fill
+            sizes="(max-width: 760px) 100vw, 52vw"
+          />
+          <span>Explore featured treatment <ArrowUpRight size={17} /></span>
+        </Link>
+
+        <div className="treatment-feature-copy">
+          <p>{featuredTreatment.category}</p>
+          <h3>{featuredTreatment.name}</h3>
+          <span>{featuredTreatment.shortDescription}</span>
+          <Link href={`/treatments/${featuredTreatment.slug}/`} className="text-link">
+            Discover this treatment <ArrowUpRight size={16} />
+          </Link>
+        </div>
+      </div>
+
+      <div className="treatment-list">
+        {otherTreatments.map((treatment) => (
+          <Link
+            href={`/treatments/${treatment.slug}/`}
+            className="treatment-list-item"
+            key={treatment.slug}
+          >
+            <span>{treatment.category}</span>
+            <h3>{treatment.name}</h3>
+            <p>{treatment.shortDescription}</p>
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </Link>
         ))}
       </div>
     </section>
@@ -62,50 +89,60 @@ export function PhilosophySection() {
     <section className="philosophy-section">
       <div className="philosophy-image">
         <Image
-          src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1400&q=85"
-          alt="Carefully selected skincare products"
+          src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1500&q=85"
+          alt="A warm, thoughtfully designed interior"
           fill
-          sizes="(max-width: 800px) 100vw, 50vw"
+          sizes="(max-width: 760px) 100vw, 50vw"
         />
-        <span className="image-caption">THE ART OF FEELING GOOD</span>
       </div>
       <div className="philosophy-copy">
-        <p className="eyebrow">Our point of view / 02</p>
-        <h2>Less about<br />changing you.<br /><em>More about</em><br /><em>caring for you.</em></h2>
+        <h2>Clear advice. Considered treatment. Care that feels human.</h2>
         <p>
-          We pair clinical knowledge with a human approach. Every recommendation
-          has a reason, every question has time, and every plan starts with you.
+          We believe confidence comes from understanding your options. That
+          means honest conversations, realistic expectations and a plan built
+          around you — never pressure to do more.
         </p>
         <Button href="/about/" variant="outline" showArrow>
-          Get to know us
+          How we work
         </Button>
-        <span className="philosophy-number">02</span>
       </div>
     </section>
   );
 }
 
 export function ProofSection() {
+  const principles = [
+    {
+      title: "Listen before recommending",
+      description:
+        "Your questions, preferences and comfort shape the conversation from the start.",
+    },
+    {
+      title: "Explain the options clearly",
+      description:
+        "Understand the approach, the considerations and what to expect before deciding.",
+    },
+    {
+      title: "Keep your care personal",
+      description:
+        "Recommendations should reflect your skin, your goals and your individual needs.",
+    },
+  ];
+
   return (
     <section className="proof-section section-pad">
       <div className="proof-intro">
-        <p className="eyebrow">The Auréle difference</p>
-        <h2>Care with<br /><em>intention.</em></h2>
+        <h2>A better experience is built on the details.</h2>
+        <p>
+          The way we care matters just as much as the treatment itself.
+        </p>
       </div>
       <div className="proof-list">
-        {[
-          ["01", "Expert-led, always", "Your care is guided by experienced, qualified professionals."],
-          ["02", "Made around you", "A plan that considers your skin, your goals and your life."],
-          ["03", "Honest by nature", "Clear conversations, realistic expectations and no pressure."],
-        ].map(([number, title, description]) => (
-          <div className="proof-item" key={number}>
-            <span>{number}</span>
-            <div>
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </div>
-            <Plus size={18} />
-          </div>
+        {principles.map((principle) => (
+          <article className="proof-item" key={principle.title}>
+            <h3>{principle.title}</h3>
+            <p>{principle.description}</p>
+          </article>
         ))}
       </div>
     </section>
@@ -113,22 +150,46 @@ export function ProofSection() {
 }
 
 export function SpecialistsSection() {
+  const [leadSpecialist, ...otherSpecialists] = specialists;
+
   return (
     <section className="specialists-section section-pad">
-      <div className="section-topline">
-        <SectionHeading
-          eyebrow="Good people. Good hands."
-          title="Meet your people."
-          description="A team of thoughtful specialists who take the time to understand you."
-        />
+      <div className="section-heading-row">
+        <div>
+          <h2>Good care starts with good people.</h2>
+          <p>
+            Get to know the specialists who make time for your questions and
+            take a thoughtful approach to every consultation.
+          </p>
+        </div>
         <Button href="/specialists/" variant="outline" showArrow>
           Meet the team
         </Button>
       </div>
-      <div className="specialist-grid">
-        {specialists.map((specialist) => (
-          <SpecialistCard key={specialist.name} specialist={specialist} />
-        ))}
+
+      <div className="specialist-feature">
+        <div className="specialist-feature-image">
+          <Image
+            src={leadSpecialist.image}
+            alt={leadSpecialist.name}
+            fill
+            sizes="(max-width: 760px) 100vw, 43vw"
+          />
+        </div>
+        <div className="specialist-feature-copy">
+          <p>{leadSpecialist.role}</p>
+          <h3>{leadSpecialist.name}</h3>
+          <span>{leadSpecialist.focus}</span>
+          <div className="specialist-directory">
+            {otherSpecialists.map((specialist) => (
+              <div key={specialist.name}>
+                <span>{specialist.role}</span>
+                <strong>{specialist.name}</strong>
+                <small>{specialist.focus}</small>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -137,36 +198,69 @@ export function SpecialistsSection() {
 export function TestimonialSection() {
   return (
     <section className="testimonial-section section-pad">
-      <div className="testimonial-mark">“</div>
-      <p className="eyebrow">Kind words, real experiences</p>
-      <h2>{testimonials[0].quote}</h2>
+      <p>What a considered experience can feel like</p>
+      <blockquote>“{testimonials[0].quote}”</blockquote>
       <div className="testimonial-author">
-        <span>{testimonials[0].name}</span>
+        <strong>{testimonials[0].name}</strong>
         <span>{testimonials[0].detail}</span>
-      </div>
-      <div className="testimonial-pagination">
-        <span className="active" /> <span /> <span />
       </div>
     </section>
   );
 }
 
 export function JournalSection() {
+  const [featuredArticle, ...otherArticles] = articles;
+
   return (
     <section className="journal-section section-pad">
-      <div className="section-topline">
-        <SectionHeading
-          eyebrow="A few things worth knowing"
-          title="Notes on feeling good."
-          description="Thoughts, advice and little reminders from our world."
-        />
+      <div className="section-heading-row">
+        <div>
+          <h2>Good things to know about your skin.</h2>
+          <p>Clear, useful notes from the world of skin health and care.</p>
+        </div>
         <Button href="/journal/" variant="outline" showArrow>
-          Visit the journal
+          Read the journal
         </Button>
       </div>
-      <div className="article-grid">
-        {articles.map((article) => (
-          <ArticleCard key={article.slug} article={article} />
+
+      <div className="journal-feature">
+        <Link
+          href={`/journal/${featuredArticle.slug}/`}
+          className="journal-feature-image"
+        >
+          <Image
+            src={featuredArticle.image}
+            alt=""
+            fill
+            sizes="(max-width: 760px) 100vw, 54vw"
+          />
+        </Link>
+        <div className="journal-feature-copy">
+          <span>{featuredArticle.category} · {featuredArticle.readTime}</span>
+          <h3>
+            <Link href={`/journal/${featuredArticle.slug}/`}>
+              {featuredArticle.title}
+            </Link>
+          </h3>
+          <p>{featuredArticle.excerpt}</p>
+          <Link href={`/journal/${featuredArticle.slug}/`} className="text-link">
+            Read the article <ArrowUpRight size={16} />
+          </Link>
+        </div>
+      </div>
+
+      <div className="journal-list">
+        {otherArticles.map((article) => (
+          <Link
+            href={`/journal/${article.slug}/`}
+            key={article.slug}
+            className="journal-list-item"
+          >
+            <span>{article.category}</span>
+            <strong>{article.title}</strong>
+            <span>{article.readTime}</span>
+            <ArrowUpRight size={17} />
+          </Link>
         ))}
       </div>
     </section>
@@ -176,13 +270,12 @@ export function JournalSection() {
 export function HomeCtaSection() {
   return (
     <section className="home-cta-section">
-      <div className="cta-orbit orbit-one" />
-      <div className="cta-orbit orbit-two" />
-      <p className="eyebrow">Your next chapter starts here</p>
-      <h2>Let's make a little<br /><em>time for you.</em></h2>
-      <p>Have a question, a goal, or just want to know where to start?</p>
+      <div>
+        <p>Your next step can be a conversation.</p>
+        <h2>Let's talk about your skin.</h2>
+      </div>
       <Button href="/booking/" variant="secondary" size="lg" showArrow>
-        Book your first conversation
+        Book a consultation
       </Button>
     </section>
   );

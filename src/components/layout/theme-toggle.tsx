@@ -13,6 +13,7 @@ export function ThemeToggle() {
       className="theme-toggle"
       onClick={toggleTheme}
       aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
+      aria-pressed={isDark}
       title={`Switch to ${isDark ? "light" : "dark"} theme`}
     >
       {isDark ? <Sun size={17} /> : <Moon size={17} />}
